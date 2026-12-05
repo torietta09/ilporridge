@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porridge per studenti</title>
+<!-- Font amichevole "pop": Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== 1. VARIABILI: palette calda (crema, cannella, miele, terracotta, salvia) ===== */
+:root{
+  --crema:#FFF6E5; --crema2:#FBEAC8; --cannella:#8A4B26; --miele:#F2B544;
+  --terracotta:#B5552F; --salvia:#8FAE8B; --salvia-scuro:#4F6F4C; --testo:#3B2416;
+  --r:22px;
+}
+/* ===== 2. BASE ===== */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--crema);color:var(--testo);line-height:1.6;font-size:16px}
+section{padding:56px 20px;max-width:960px;margin:0 auto}
+h1,h2,h3{line-height:1.2;color:var(--cannella)}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:700;margin-bottom:8px}
+.sub{max-width:520px;margin-bottom:28px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
+.btn{background:var(--terracotta);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--cannella);border:2px solid var(--cannella)}
+
+/* ===== 3. HERO ===== */
+.hero{background:var(--crema2);max-width:none;padding:0}
+.hero-in{max-width:960px;margin:0 auto;padding:48px 20px 40px;display:grid;gap:24px;align-items:center}
+.hero p{max-width:480px;margin:14px 0 22px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;max-width:320px;margin:0 auto}
+.steam{animation:steam 3s ease-in-out infinite;transform-origin:center bottom}
+@keyframes steam{50%{transform:translateY(-8px);opacity:.4}}
+@media(min-width:760px){.hero-in{grid-template-columns:1.2fr 1fr}}
+
+/* ===== 4. STORIA ===== */
+.facts{display:grid;gap:14px}
+.fact{background:#fff;border-radius:var(--r);padding:18px 20px;border-left:8px solid var(--miele)}
+.fact:nth-child(2){border-color:var(--salvia)}
+.fact:nth-child(3){border-color:var(--terracotta)}
+.fact h3{font-size:1.05rem;margin-bottom:4px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== 5. BENEFICI (in primo piano) ===== */
+.benefici{background:var(--cannella);max-width:none;color:var(--crema)}
+.benefici-in{max-width:960px;margin:0 auto}
+.benefici h2{color:var(--miele)}
+.ben-grid{display:grid;gap:16px;margin-top:24px}
+.ben{background:var(--crema);color:var(--testo);border-radius:var(--r);padding:24px}
+.ben svg{width:64px;height:64px;margin-bottom:8px}
+.ben h3{font-size:1.2rem}
+@media(min-width:760px){.ben-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== 6. TIPOLOGIE (tab) ===== */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.tab{flex:0 0 auto;border:2px solid var(--cannella);background:transparent;color:var(--cannella);border-radius:999px;padding:9px 18px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--cannella);color:var(--crema)}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:var(--r);padding:20px}
+.card h3{font-size:1.1rem}
+.card .meta{font-size:.85rem;color:var(--salvia-scuro);font-weight:600;margin:2px 0 8px}
+.card ul{padding-left:18px;font-size:.95rem}
+.card p{font-size:.95rem;margin-top:8px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== 7. TIMER ===== */
+.widget{background:#fff;border-radius:var(--r);padding:24px;text-align:center;max-width:460px;margin:0 auto;transition:background .3s}
+.widget.done{animation:flash .6s 4;background:var(--miele)}
+@keyframes flash{50%{background:var(--salvia)}}
+.methods{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.method{border:2px solid var(--salvia-scuro);background:transparent;color:var(--salvia-scuro);border-radius:14px;padding:9px 14px;font-weight:600;font-size:.9rem}
+.method[aria-pressed="true"]{background:var(--salvia-scuro);color:#fff}
+.ring{position:relative;width:200px;height:200px;margin:0 auto 14px}
+.ring svg{transform:rotate(-90deg)}
+.ring .time{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-weight:700;color:var(--cannella)}
+.tip{min-height:48px;font-size:.92rem;margin-bottom:14px}
+.t-btns{display:flex;gap:10px;justify-content:center}
+
+/* ===== 8. QUIZ ===== */
+.quiz-bar{height:8px;background:var(--crema2);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.quiz-bar i{display:block;height:100%;width:0;background:var(--terracotta);transition:width .3s}
+.q-title{font-size:1.2rem;font-weight:600;margin-bottom:14px;color:var(--cannella)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--crema);border:2px solid var(--crema2);border-radius:14px;padding:13px 16px}
+.opt:hover{border-color:var(--terracotta)}
+.result h3{font-size:1.5rem;margin:6px 0}
+.result .emoji{font-size:3rem}
+.result ul{text-align:left;display:inline-block;padding-left:18px;margin:10px 0 18px;font-size:.95rem}
+
+footer{text-align:center;padding:28px 20px;font-size:.85rem;background:var(--crema2)}
+
+/* Rispetto per chi preferisce meno animazioni */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Porridge: la merenda che ti tiene sveglio (e sazio).</h1>
+      <p>Costa poco, si prepara in tre minuti e ti accompagna per tutta la lezione senza il crollo delle 11. Dolce, salato, caldo o freddo: c’è un porridge per ogni giornata da studente.</p>
+      <div class="btns">
+        <a class="btn" href="#quiz">Trova il tuo porridge</a>
+        <a class="btn alt" href="#timer">Avvia il timer</a>
+      </div>
+    </div>
+    <!-- Illustrazione SVG: ciotola con vapore -->
+    <svg viewBox="0 0 300 260" role="img" aria-label="Ciotola di porridge fumante con frutta">
+      <g class="steam" fill="none" stroke="#B5552F" stroke-width="6" stroke-linecap="round" opacity=".7">
+        <path d="M110 70c-12-14 12-24 0-40"/><path d="M150 76c-12-14 12-24 0-40"/><path d="M190 70c-12-14 12-24 0-40"/>
+      </g>
+      <ellipse cx="150" cy="120" rx="108" ry="30" fill="#F2B544"/>
+      <ellipse cx="150" cy="116" rx="94" ry="22" fill="#FBEAC8"/>
+      <circle cx="120" cy="112" r="11" fill="#B5552F"/><circle cx="148" cy="118" r="11" fill="#8A4B26"/>
+      <circle cx="176" cy="110" r="11" fill="#B5552F"/>
+      <path d="M130 106q6-12 14-4" stroke="#4F6F4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M42 120h216c0 70-40 110-108 110S42 190 42 120z" fill="#8FAE8B"/>
+      <path d="M62 150h176" stroke="#FFF6E5" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <ellipse cx="150" cy="238" rx="50" ry="8" fill="#8A4B26" opacity=".25"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ===== STORIA & CURIOSITÀ ===== -->
+<section id="storia">
+  <h2>Un po’ di storia, senza noia</h2>
+  <p class="sub">L’avena ha una storia più lunga dei tuoi appunti.</p>
+  <div class="facts">
+    <div class="fact"><h3>Era un cibo “da cavalli”</h3><p>Per secoli l’avena è stata coltivata soprattutto come foraggio. Poi, in Scozia e nel Nord Europa, qualcuno ha pensato di assaggiarla.</p></div>
+    <div class="fact"><h3>La colazione degli scozzesi</h3><p>In Scozia il porridge tradizionale si cuoce con acqua e sale e si mescola con lo “spurtle”, un bastoncino di legno apposta.</p></div>
+    <div class="fact"><h3>Più antico di quanto pensi</h3><p>Pappe di cereali cotti esistono da migliaia di anni: il porridge è uno dei piatti più vecchi del mondo.</p></div>
+  </div>
+</section>
+
+<!-- ===== BENEFICI ===== -->
+<section class="benefici" id="benefici">
+  <div class="benefici-in">
+    <h2>Perché fa bene a chi studia</h2>
+    <p>Tre vantaggi concreti, dalla prima lezione alla sessione d’esami.</p>
+    <div class="ben-grid">
+      <div class="ben">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#F2B544"/><path d="M34 12 20 36h10l-2 16 16-26H33z" fill="#8A4B26"/></svg>
+        <h3>Energia a lento rilascio</h3>
+        <p>I carboidrati complessi e le fibre dell’avena (i beta-glucani) rilasciano zuccheri poco alla volta: attenzione stabile, niente picchi e crolli.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#8FAE8B"/><path d="M16 30h32c0 12-7 20-16 20s-16-8-16-20z" fill="#FFF6E5"/></svg>
+        <h3>Sazietà prolungata</h3>
+        <p>Fibre e proteine ti tengono sazio più a lungo: meno attacchi di fame prima di cena e meno snack improvvisati.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#B5552F"/><path d="M32 46C18 36 18 22 26 20c4-1 6 2 6 4 0-2 2-5 6-4 8 2 8 16-6 26z" fill="#FFF6E5"/></svg>
+        <h3>Facile da digerire</h3>
+        <p>Morbido e cotto, è gentile con lo stomaco: lo puoi mangiare anche prima di una lezione o di un allenamento senza sentirti appesantito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIPOLOGIE ===== -->
+<section id="tipologie">
+  <h2>Tutti i modi di farlo</h2>
+  <p class="sub">Scegli una categoria. Dose base: 40 g di fiocchi d’avena a porzione.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="cards" id="cards" role="tabpanel"></div>
+</section>
+
+<!-- ===== TIMER ===== -->
+<section id="timer">
+  <h2>Timer di cottura</h2>
+  <p class="sub">Scegli il metodo e premi Avvia. Ti avvisiamo noi quando è pronto.</p>
+  <div class="widget" id="widget">
+    <div class="methods" id="methods"></div>
+    <div class="ring">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#FBEAC8" stroke-width="14"/>
+        <circle id="prog" cx="100" cy="100" r="90" fill="none" stroke="#B5552F" stroke-width="14" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/>
+      </svg>
+      <div class="time" id="time" aria-live="off">03:00</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="t-btns">
+      <button class="btn" id="start">Avvia</button>
+      <button class="btn alt" id="reset">Azzera</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz">
+  <h2>Trova il tuo porridge</h2>
+  <p class="sub">Cinque domande veloci e ti diciamo cosa preparare.</p>
+  <div class="widget" id="quizBox" style="text-align:left"></div>
+</section>
+
+<footer>Fatto con avena e un po’ di cannella. Questo sito ha scopo informativo e non sostituisce il parere di un nutrizionista.</footer>
+
+<script>
+/* ============================================================
+   DATI: ricette per categoria
+   ============================================================ */
+const CATEGORIE = {
+  dolci: { nome:"Dolci", ricette:[
+    {t:"Mela e cannella", m:"7 min · pentolino", i:["40 g avena","200 ml latte","1 mela a cubetti","cannella, miele"], d:"Cuoci avena, latte e mela mescolando finché è cremoso. Chiudi con cannella e un filo di miele."},
+    {t:"Banana e cioccolato", m:"3 min · microonde", i:["40 g avena","200 ml latte","1/2 banana","2 quadretti di cioccolato fondente"], d:"Schiaccia la banana nella ciotola, aggiungi avena e latte, scalda e sciogli il cioccolato sopra."}
+  ]},
+  salati: { nome:"Salati", ricette:[
+    {t:"Uovo, spinaci e parmigiano", m:"8 min · pentolino", i:["40 g avena","250 ml brodo","1 uovo","spinaci, parmigiano"], d:"Cuoci l’avena nel brodo con gli spinaci. Aggiungi l’uovo in camicia e il parmigiano."}, 
+    {t:"Pomodorini e feta", m:"7 min · pentolino", i:["40 g avena","250 ml acqua","pomodorini","feta, olio, origano"], d:"Cuoci l’avena in acqua salata, poi completa con pomodorini, feta sbriciolata e olio."}
+  ]},
+  overnight: { nome:"Overnight", ricette:[
+    {t:"Yogurt e frutti rossi", m:"5 min la sera · frigo", i:["40 g avena","100 g yogurt","100 ml latte","frutti rossi"], d:"Mescola tutto in un barattolo, chiudi e lascia in frigo almeno 6 ore. Si mangia freddo."},
+    {t:"Cocco e mango", m:"5 min la sera · frigo", i:["40 g avena","150 ml latte di cocco","semi di chia","mango a cubetti"], d:"Mescola avena, latte e chia. Il mattino aggiungi il mango e porta il barattolo con te."}
+  ]},
+  express: { nome:"Express microonde", ricette:[
+    {t:"Burro d’arachidi", m:"3 min · microonde", i:["40 g avena","200 ml latte","1 cucchiaio burro d’arachidi"], d:"Scalda avena e latte 2 minuti, mescola, poi altri 60 secondi. Aggiungi il burro d’arachidi."},
+    {t:"Mela veloce", m:"3 min · microonde", i:["40 g avena","200 ml acqua o latte","mela grattugiata","cannella"], d:"Mescola tutto in una ciotola capiente e scalda 2–3 minuti. Lascia riposare un minuto."}
+  ]},
+  proteici: { nome:"Proteici", ricette:[
+    {t:"Post-palestra al cacao", m:"4 min · microonde", i:["40 g avena","200 ml latte","1 misurino proteine al cacao","banana"], d:"Cuoci l’avena, lascia intiepidire un minuto e mescola le proteine per evitare grumi. Aggiungi la banana."},
+    {t:"Yogurt greco e noci", m:"7 min · pentolino", i:["40 g avena","200 ml latte","2 cucchiai yogurt greco","noci e miele"], d:"Cuoci l’avena nel latte, poi unisci lo yogurt greco fuori dal fuoco e decora con noci e miele."}
+  ]}
+};
+
+/* ---- Tab delle categorie ---- */
+const tabsEl = document.getElementById("tabs"), cardsEl = document.getElementById("cards");
+function mostraCategoria(chiave){
+  [...tabsEl.children].forEach(b => b.setAttribute("aria-selected", b.dataset.k === chiave));
+  cardsEl.innerHTML = CATEGORIE[chiave].ricette.map(r => `
+    <article class="card"><h3>${r.t}</h3><div class="meta">${r.m}</div>
+    <ul>${r.i.map(x=>`<li>${x}</li>`).join("")}</ul><p>${r.d}</p></article>`).join("");
+}
+Object.entries(CATEGORIE).forEach(([k,c]) => {
+  const b = document.createElement("button");
+  b.className="tab"; b.setAttribute("role","tab"); b.dataset.k=k; b.textContent=c.nome;
+  b.onclick = () => mostraCategoria(k);
+  tabsEl.appendChild(b);
+});
+mostraCategoria("dolci");
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+const METODI = [
+  {n:"Microonde · 3 min", s:180, tip:"Usa una ciotola capiente: il porridge sale! Mescola a metà cottura."},
+  {n:"Pentolino · 7 min", s:420, tip:"Fuoco medio-basso e mescola spesso, così non si attacca."},
+  {n:"Overnight · nessuna cottura", s:0, tip:"Niente da cuocere: prepara il barattolo la sera e lascialo in frigo 6–8 ore."}
+];
+const el = id => document.getElementById(id);
+const CIRC = 565.5;
+let metodo = 0, rimasti = METODI[0].s, tot = rimasti, intervallo = null;
+
+const mmss = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function aggiorna(){
+  el("time").textContent = tot ? mmss(rimasti) : "—";
+  el("prog").style.strokeDashoffset = tot ? CIRC * (1 - rimasti/tot) : 0;
+}
+function scegli(i){
+  clearInterval(intervallo); intervallo = null;
+  metodo = i; tot = rimasti = METODI[i].s;
+  el("widget").classList.remove("done");
+  [...el("methods").children].forEach((b,j)=>b.setAttribute("aria-pressed", j===i));
+  el("tip").textContent = METODI[i].tip;
+  el("start").textContent = "Avvia"; el("start").disabled = !tot;
+  aggiorna();
+}
+METODI.forEach((m,i)=>{
+  const b=document.createElement("button"); b.className="method"; b.textContent=m.n;
+  b.onclick=()=>scegli(i); el("methods").appendChild(b);
+});
+
+/* Avviso sonoro generato con Web Audio (nessun file esterno).
+   Il contesto audio viene creato al clic su "Avvia": Safari su iPhone
+   permette l'audio solo se nasce da un'azione dell'utente. */
+let audioCtx;
+function beep(){
+  try{
+    const ctx = audioCtx; if(!ctx) return;
+    ctx.resume();
+    [0,0.3,0.6].forEach(t=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(.2,ctx.currentTime+t); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.25);
+      o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.25);
+    });
+  }catch(e){}
+}
+function fine(){
+  clearInterval(intervallo); intervallo=null;
+  el("widget").classList.add("done");
+  el("tip").textContent = "Pronto! Lascialo riposare un minuto e buon appetito.";
+  el("start").textContent = "Avvia";
+  beep(); if(navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+el("start").onclick = () => {
+  audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+  audioCtx.resume();
+  if(intervallo){ clearInterval(intervallo); intervallo=null; el("start").textContent="Riprendi"; return; } // pausa
+  if(rimasti<=0) rimasti = tot;
+  el("widget").classList.remove("done");
+  el("start").textContent = "Pausa";
+  // Calcolo basato sull'orologio: resta preciso anche se la scheda va in background
+  let fineTs = Date.now() + rimasti*1000;
+  intervallo = setInterval(()=>{
+    rimasti = Math.max(0, Math.round((fineTs-Date.now())/1000));
+    aggiorna(); if(rimasti===0) fine();
+  },250);
+};
+el("reset").onclick = () => scegli(metodo);
+scegli(0);
+
+/* ============================================================
+   QUIZ: ogni risposta assegna punti alle 5 categorie
+   ============================================================ */
+const DOMANDE = [
+  {q:"Quanto tempo hai?", o:[
+    ["Pochissimo, 3 minuti", {express:2}],
+    ["Una decina di minuti", {dolci:1, salati:1}],
+    ["Ci penso la sera prima", {overnight:2}]]},
+  {q:"Dolce o salato?", o:[
+    ["Dolce, sempre", {dolci:2}],
+    ["Salato", {salati:2}],
+    ["Mi adatto, basta che sia nutriente", {proteici:1, overnight:1}]]},
+  {q:"Che umore hai oggi?", o:[
+    ["Carico, voglio spaccare tutto", {proteici:1, express:1}],
+    ["Ho bisogno di coccole", {dolci:2}],
+    ["Concentrato sullo studio", {salati:1, overnight:1}]]},
+  {q:"Dove sei?", o:[
+    ["Di corsa tra una lezione e l’altra", {express:2, overnight:1}],
+    ["A casa, domenica rilassata", {dolci:1, salati:2}],
+    ["Appena uscito dalla palestra", {proteici:3}]]},
+  {q:"Come lo preferisci?", o:[
+    ["Al microonde", {express:2}],
+    ["Sul fuoco, cremoso", {dolci:1, salati:2}],
+    ["Freddo, già pronto", {overnight:3}],
+    ["Indifferente", {proteici:1}]]}
+];
+const RISULTATI = {
+  dolci:{e:"🍎", t:"Porridge dolce mela e cannella", p:"Cremoso e profumato, perfetto quando hai un po’ di tempo e voglia di coccole.", i:["40 g avena","200 ml latte","1 mela","cannella e miele"]},
+  salati:{e:"🍳", t:"Porridge salato con uovo e spinaci", p:"Saporito, saziante e diverso dal solito: ideale per un pranzo veloce a casa.", i:["40 g avena","250 ml brodo","1 uovo","spinaci e parmigiano"]},
+  overnight:{e:"🫙", t:"Overnight yogurt e frutti rossi", p:"Lo prepari la sera e al mattino lo prendi e vai. Si mangia freddo, anche in aula.", i:["40 g avena","100 g yogurt","100 ml latte","frutti rossi"]},
+  express:{e:"⚡", t:"Express al burro d’arachidi", p:"Tre minuti di microonde e sei a posto: la scelta salvavita tra una lezione e l’altra.", i:["40 g avena","200 ml latte","1 cucchiaio burro d’arachidi"]},
+  proteici:{e:"💪", t:"Porridge proteico al cacao", p:"Ricco di proteine, ottimo dopo l’allenamento o nei giorni più intensi.", i:["40 g avena","200 ml latte","1 misurino proteine","banana"]}
+};
+const box = el("quizBox");
+let passo = 0, punti = {};
+
+function avviaQuiz(){ passo = 0; punti = {dolci:0,salati:0,overnight:0,express:0,proteici:0}; mostraDomanda(); }
+function mostraDomanda(){
+  const d = DOMANDE[passo];
+  box.innerHTML = `<div class="quiz-bar"><i style="width:${passo/DOMANDE.length*100}%"></i></div>
+    <p class="q-title">${passo+1}/${DOMANDE.length} · ${d.q}</p>
+    <div class="opts">${d.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join("")}</div>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const pt = d.o[b.dataset.i][1];
+    for(const k in pt) punti[k] += pt[k];
+    passo++; passo < DOMANDE.length ? mostraDomanda() : mostraRisultato();
+  });
+}
+function mostraRisultato(){
+  // Vince la categoria con più punti (a parità: la prima in elenco)
+  const vincente = Object.keys(punti).reduce((a,b)=> punti[b]>punti[a]?b:a);
+  const r = RISULTATI[vincente];
+  box.innerHTML = `<div class="result" style="text-align:center">
+    <div class="emoji">${r.e}</div><p>Il tuo porridge ideale è</p><h3>${r.t}</h3><p>${r.p}</p>
+    <ul>${r.i.map(x=>`<li>${x}</li>`).join("")}</ul><br>
+    <button class="btn" id="again">Rifai il quiz</button> <a class="btn alt" href="#tipologie" id="goto">Vedi la ricetta</a></div>`;
+  el("again").onclick = avviaQuiz;
+  el("goto").onclick = () => mostraCategoria(vincente); // apre la categoria corrispondente
+}
+avviaQuiz();
+</script>
+</body>
+</html>
